@@ -34,12 +34,13 @@ export function requirePasswordChanged(req, res, next) {
   throw new HttpError(403, 'You must change your password before continuing', { code: 'PASSWORD_CHANGE_REQUIRED' });
 }
 
-export function requirePermission(permission) {
+// Allows a user who has at least one of the permissions.
+export function requirePermission(...permissions) {
   return [
     requireAuth,
     requirePasswordChanged,
     (req, res, next) => {
-      if (req.user.role.permissions.includes(permission)) return next();
+      if (permissions.some((p) => req.user.role.permissions.includes(p))) return next();
       throw new HttpError(403, 'You do not have permission to do this', { code: 'FORBIDDEN' });
     },
   ];

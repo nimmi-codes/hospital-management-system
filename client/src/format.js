@@ -5,6 +5,25 @@ export const formatMoney = (cents, currency) =>
 export const todayIn = (timeZone) =>
   new Intl.DateTimeFormat('en-CA', { timeZone, dateStyle: 'short' }).format(new Date());
 
+// Calendar dates are plain YYYY-MM-DD text, so they are worked out in UTC and
+// never shift with the time zone of this computer.
+export const addDays = (date, days) =>
+  new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+
+export const startOfWeek = (date) => addDays(date, -((new Date(date).getUTCDay() + 6) % 7));
+
+export const startOfMonth = (date) => `${date.slice(0, 7)}-01`;
+
+export const addMonths = (date, months) => {
+  const [year, month] = date.split('-').map(Number);
+  return new Date(Date.UTC(year, month - 1 + months, 1)).toISOString().slice(0, 10);
+};
+
+export const formatDate = (date, options = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) =>
+  new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(new Date(date));
+
+export const formatStatus = (status) => capitalise(status.replace('_', ' '));
+
 export const formatDateTime = (value, timeZone) =>
   new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone }).format(new Date(value));
 

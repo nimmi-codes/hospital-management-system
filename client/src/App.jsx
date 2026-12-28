@@ -14,7 +14,7 @@ export default function App() {
 
   const allowed = user.mustChangePassword
     ? PAGES.filter((page) => page.path === '/change-password')
-    : PAGES.filter((page) => !page.permission || user.permissions.includes(page.permission));
+    : PAGES.filter(({ permissions }) => !permissions || permissions.some((p) => user.permissions.includes(p)));
 
   return (
     <Layout pages={allowed}>

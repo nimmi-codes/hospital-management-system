@@ -1,3 +1,4 @@
+import Appointments from './pages/Appointments.jsx';
 import Attendance from './pages/Attendance.jsx';
 import AuditLog from './pages/AuditLog.jsx';
 import ChangePassword from './pages/ChangePassword.jsx';
@@ -10,19 +11,26 @@ import PatientProfile from './pages/PatientProfile.jsx';
 import Patients from './pages/Patients.jsx';
 import Users from './pages/Users.jsx';
 
-// The sidebar and the routes are both built from this list. This only controls
+// The sidebar and the routes are both built from this list. A page needs at least
+// one of its permissions, or is open to everyone without any. This only controls
 // what is shown; the server checks every permission itself.
 export const PAGES = [
   { path: '/', label: 'Dashboard', component: Dashboard },
-  { path: '/patients', label: 'Patients', component: Patients, permission: 'patients:view' },
+  { path: '/patients', label: 'Patients', component: Patients, permissions: ['patients:view'] },
   // Opened from the patient list, so it has no sidebar link.
-  { path: '/patients/:id', component: PatientProfile, permission: 'patients:view' },
-  { path: '/departments', label: 'Departments', component: Departments, permission: 'staff:manage' },
-  { path: '/employees', label: 'Employees', component: Employees, permission: 'staff:manage' },
-  { path: '/doctors', label: 'Doctors', component: Doctors, permission: 'staff:manage' },
-  { path: '/attendance', label: 'Attendance', component: Attendance, permission: 'staff:manage' },
-  { path: '/leave', label: 'Leave', component: Leave, permission: 'staff:manage' },
-  { path: '/users', label: 'Users', component: Users, permission: 'users:manage' },
-  { path: '/audit-log', label: 'Audit Log', component: AuditLog, permission: 'audit:view' },
+  { path: '/patients/:id', component: PatientProfile, permissions: ['patients:view'] },
+  {
+    path: '/appointments',
+    label: 'Appointments',
+    component: Appointments,
+    permissions: ['appointments:view', 'appointments:own'],
+  },
+  { path: '/departments', label: 'Departments', component: Departments, permissions: ['staff:manage'] },
+  { path: '/employees', label: 'Employees', component: Employees, permissions: ['staff:manage'] },
+  { path: '/doctors', label: 'Doctors', component: Doctors, permissions: ['staff:manage'] },
+  { path: '/attendance', label: 'Attendance', component: Attendance, permissions: ['staff:manage'] },
+  { path: '/leave', label: 'Leave', component: Leave, permissions: ['staff:manage'] },
+  { path: '/users', label: 'Users', component: Users, permissions: ['users:manage'] },
+  { path: '/audit-log', label: 'Audit Log', component: AuditLog, permissions: ['audit:view'] },
   { path: '/change-password', label: 'Change password', component: ChangePassword },
 ];

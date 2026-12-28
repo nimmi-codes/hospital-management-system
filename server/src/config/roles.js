@@ -9,18 +9,31 @@ export const PERMISSIONS = {
   UPLOAD_DOCUMENTS: 'documents:upload',
   // Open the files. Documents can contain diagnoses, so not for receptionists.
   VIEW_DOCUMENTS: 'documents:view',
+  VIEW_APPOINTMENTS: 'appointments:view',
+  // Book, reschedule, cancel and update the status of any appointment.
+  MANAGE_APPOINTMENTS: 'appointments:manage',
+  // For doctors: see their own appointments and update their status.
+  OWN_APPOINTMENTS: 'appointments:own',
 };
+
+const P = PERMISSIONS;
 
 // Source of truth for roles; copied into the roles collection at startup.
 // Later phases add their permissions here (see docs/RULES.md).
 export const ROLES = [
   { key: 'administrator', name: 'Administrator', permissions: Object.values(PERMISSIONS) },
-  { key: 'doctor', name: 'Doctor', permissions: [PERMISSIONS.VIEW_PATIENTS, PERMISSIONS.VIEW_DOCUMENTS] },
-  { key: 'nurse', name: 'Nurse', permissions: [PERMISSIONS.VIEW_PATIENTS, PERMISSIONS.VIEW_DOCUMENTS] },
+  { key: 'doctor', name: 'Doctor', permissions: [P.VIEW_PATIENTS, P.VIEW_DOCUMENTS, P.OWN_APPOINTMENTS] },
+  { key: 'nurse', name: 'Nurse', permissions: [P.VIEW_PATIENTS, P.VIEW_DOCUMENTS, P.VIEW_APPOINTMENTS] },
   {
     key: 'receptionist',
     name: 'Receptionist',
-    permissions: [PERMISSIONS.VIEW_PATIENTS, PERMISSIONS.MANAGE_PATIENTS, PERMISSIONS.UPLOAD_DOCUMENTS],
+    permissions: [
+      P.VIEW_PATIENTS,
+      P.MANAGE_PATIENTS,
+      P.UPLOAD_DOCUMENTS,
+      P.VIEW_APPOINTMENTS,
+      P.MANAGE_APPOINTMENTS,
+    ],
   },
   { key: 'lab_staff', name: 'Laboratory Staff', permissions: [] },
   { key: 'pharmacist', name: 'Pharmacist', permissions: [] },

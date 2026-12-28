@@ -67,7 +67,7 @@ export default function PatientProfile() {
         <dd>{patient.address || '—'}</dd>
       </dl>
 
-      <PatientHistory />
+      <PatientHistory patientId={id} />
       <PatientDocuments patientId={id} />
 
       {editing && (

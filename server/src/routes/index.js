@@ -4,6 +4,7 @@ import { getAuditLogs } from '../controllers/auditController.js';
 import * as users from '../controllers/userController.js';
 import { requirePermission } from '../middleware/auth.js';
 import { HttpError } from '../utils/errors.js';
+import { appointmentRoutes } from './appointmentRoutes.js';
 import { authRoutes } from './authRoutes.js';
 import { patientRoutes } from './patientRoutes.js';
 import { staffRoutes } from './staffRoutes.js';
@@ -22,6 +23,7 @@ export function apiRoutes(options) {
 
   router.use(staffRoutes());
   router.use(patientRoutes());
+  router.use(appointmentRoutes());
 
   router.use(() => {
     throw new HttpError(404, 'Not found');

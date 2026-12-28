@@ -16,9 +16,6 @@ let patient;
 let url;
 beforeAll(async () => {
   app = await startTestApp('documents');
-});
-afterAll(stopTestApp);
-beforeEach(async () => {
   await resetData();
   await makeUser('boss', 'administrator');
   admin = await signedIn(app, 'boss');
@@ -26,6 +23,15 @@ beforeEach(async () => {
   patient = (await admin.post('/api/patients', body)).body.patient;
   url = `/api/patients/${patient.id}/documents`;
 });
+afterAll(stopTestApp);
+// Each test starts with no documents, stored files or audit entries.
+beforeEach(() =>
+  Promise.all(
+    ['patientdocuments', 'documentFiles.files', 'documentFiles.chunks', 'auditlogs'].map((name) =>
+      mongoose.connection.collection(name).deleteMany({}),
+    ),
+  ),
+);
 
 const storedFiles = () => mongoose.connection.collection('documentFiles.files').countDocuments();
 const readBytes = (req) =>

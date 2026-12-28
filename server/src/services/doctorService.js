@@ -35,8 +35,9 @@ const toPublicDoctor = (d) => ({
   active: d.active,
 });
 
-export async function listDoctors({ q, page, limit }) {
+export async function listDoctors({ q, page, limit, activeOnly }) {
   const filter = searchFilter(q, ['specialization']);
+  if (activeOnly) filter.active = true;
   if (q) filter.$or.push({ employee: { $in: await findEmployeeIds(q) } });
   const result = await paginate(Doctor, filter, { page, limit }, { sort: { createdAt: -1, _id: -1 }, populate: POPULATE });
   return { ...result, items: result.items.map(toPublicDoctor) };

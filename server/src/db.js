@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { Appointment } from './models/Appointment.js';
 import { Attendance } from './models/Attendance.js';
 import { AuditLog } from './models/AuditLog.js';
 import { Counter } from './models/Counter.js';
@@ -17,6 +18,7 @@ export async function connectDatabase(uri) {
   await mongoose.connect(uri);
   // Collections and indexes must exist before transactions use them.
   const models = [
+    Appointment,
     Attendance,
     AuditLog,
     Counter,
