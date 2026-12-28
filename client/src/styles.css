@@ -1,0 +1,87 @@
+:root {
+  --bg: #f4f6f8;
+  --surface: #fff;
+  --text: #1f2933;
+  --muted: #616e7c;
+  --border: #d9e2ec;
+  --primary: #0b6e99;
+  --danger: #b42318;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+h2 { font-size: 1.2rem; margin: 0 0 1rem; }
+
+input, select, button { font: inherit; padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid var(--border); }
+input, select { background: #fff; width: 100%; }
+button { background: var(--primary); border-color: var(--primary); color: #fff; cursor: pointer; }
+button.secondary { background: #fff; color: var(--primary); }
+button:disabled { opacity: 0.5; cursor: default; }
+
+.layout { display: grid; grid-template-columns: 230px 1fr; min-height: 100vh; }
+.sidebar { display: flex; flex-direction: column; gap: 1rem; padding: 1rem; background: #102a43; color: #fff; }
+.brand { font-weight: 700; }
+.sidebar nav { display: flex; flex-direction: column; gap: 0.25rem; }
+.sidebar nav a { color: #d9e2ec; text-decoration: none; padding: 0.5rem 0.75rem; border-radius: 6px; }
+.sidebar nav a.active, .sidebar nav a:hover { background: #243b53; color: #fff; }
+.account { margin-top: auto; display: flex; flex-direction: column; gap: 0.25rem; }
+.account button { margin-top: 0.5rem; }
+.topbar { display: none; }
+.content { padding: 1.5rem; min-width: 0; }
+
+.login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
+.login .card { width: min(100%, 360px); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+.narrow { max-width: 420px; }
+.field { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 1rem; }
+.field small { color: var(--muted); }
+.field small.error-text, .error-text { color: var(--danger); }
+.sidebar .error-text { color: #ffbdbd; }
+
+.alert, .notice, .success { padding: 0.75rem; border-radius: 6px; margin: 0 0 1rem; }
+.alert { background: #fdecea; color: var(--danger); }
+.notice { background: #fff4d6; }
+.success { background: #e3f5e9; }
+.state { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.page-header h1 { margin: 0; }
+.page-header + * { margin-top: 1rem; }
+.filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.filters select { width: auto; margin-bottom: 1rem; }
+.search { max-width: 360px; margin-bottom: 1rem; }
+
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+th { font-size: 0.85rem; color: var(--muted); }
+.mono { font-family: ui-monospace, monospace; font-size: 0.85rem; }
+.row-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.row-actions button { padding: 0.25rem 0.6rem; font-size: 0.9rem; }
+.badge { background: #e3f5e9; padding: 0.15rem 0.5rem; border-radius: 99px; font-size: 0.85rem; }
+.badge.off { background: #fdecea; }
+.pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+
+dialog { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; width: min(92vw, 420px); }
+dialog::backdrop { background: rgb(16 42 67 / 0.5); }
+.actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+@media (max-width: 800px) {
+  .layout { display: block; }
+  .topbar { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 1rem; background: #102a43; color: #fff; }
+  .sidebar { display: none; }
+  .sidebar.open { display: flex; }
+  .content { padding: 1rem; }
+  .search { max-width: none; }
+
+  /* Tables become stacked cards. */
+  table, tbody, tr, td { display: block; }
+  table { background: none; border: 0; }
+  thead { display: none; }
+  tr { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; margin-bottom: 0.75rem; }
+  td { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.5rem; overflow-wrap: anywhere; }
+  td::before { content: attr(data-label); color: var(--muted); font-size: 0.85rem; }
+  tr td:last-child { border-bottom: 0; }
+}
