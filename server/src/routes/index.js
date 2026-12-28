@@ -5,6 +5,7 @@ import * as users from '../controllers/userController.js';
 import { requirePermission } from '../middleware/auth.js';
 import { HttpError } from '../utils/errors.js';
 import { authRoutes } from './authRoutes.js';
+import { staffRoutes } from './staffRoutes.js';
 
 export function apiRoutes(options) {
   const router = Router();
@@ -17,6 +18,8 @@ export function apiRoutes(options) {
   router.patch('/users/:id', manageUsers, users.patchUser);
   router.post('/users/:id/reset-password', manageUsers, users.postResetPassword);
   router.get('/audit-logs', requirePermission(PERMISSIONS.VIEW_AUDIT_LOG), getAuditLogs);
+
+  router.use(staffRoutes());
 
   router.use(() => {
     throw new HttpError(404, 'Not found');

@@ -30,7 +30,7 @@ button:disabled { opacity: 0.5; cursor: default; }
 .account { margin-top: auto; display: flex; flex-direction: column; gap: 0.25rem; }
 .account button { margin-top: 0.5rem; }
 .topbar { display: none; }
-.content { padding: 1.5rem; min-width: 0; }
+.content { padding: 1.5rem; min-width: 0; overflow-x: auto; }
 
 .login { min-height: 100vh; display: grid; place-items: center; padding: 1rem; }
 .login .card { width: min(100%, 360px); }
@@ -51,7 +51,10 @@ button:disabled { opacity: 0.5; cursor: default; }
 .page-header h1 { margin: 0; }
 .page-header + * { margin-top: 1rem; }
 .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-.filters select { width: auto; margin-bottom: 1rem; }
+.filters select, .filters input[type='date'] { width: auto; margin-bottom: 1rem; }
+.filters .search { flex: 1 1 220px; }
+.period { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; border: 1px solid var(--border); border-radius: 6px; margin: 0 0 0.75rem; }
+.period button { grid-column: 1 / -1; }
 .search { max-width: 360px; margin-bottom: 1rem; }
 
 table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); }

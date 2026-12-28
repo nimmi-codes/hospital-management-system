@@ -39,7 +39,7 @@ export const changePasswordSchema = z.strictObject({
   newPassword,
 });
 
-const listQuery = {
+export const listQuery = {
   q: z.string().trim().max(100, 'Search text is too long').default(''),
   page: z.coerce.number().int().min(1, 'Page must be 1 or more').default(1),
   limit: z.coerce.number().int().min(1).max(100, 'Limit must be 100 or less').default(10),

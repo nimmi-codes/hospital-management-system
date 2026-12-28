@@ -26,6 +26,7 @@ export async function resetData() {
 }
 
 export async function stopTestApp() {
+  if (!mongoose.connection.db) return; // never connected
   await resetData();
   await mongoose.disconnect();
 }
@@ -47,6 +48,7 @@ export async function client(app) {
     get: (url) => agent.get(url),
     post: send('post'),
     patch: send('patch'),
+    put: send('put'),
     delete: send('delete'),
     async login(username, password = PASSWORD) {
       const res = await send('post')('/api/auth/login', { username, password });

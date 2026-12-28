@@ -1,6 +1,8 @@
 export const PERMISSIONS = {
   MANAGE_USERS: 'users:manage',
   VIEW_AUDIT_LOG: 'audit:view',
+  // Departments, employees, doctors and their schedules, attendance and leave.
+  MANAGE_STAFF: 'staff:manage',
 };
 
 // Source of truth for roles; copied into the roles collection at startup.
