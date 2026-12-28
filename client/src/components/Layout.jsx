@@ -31,8 +31,8 @@ export default function Layout({ pages, children }) {
       <aside className={open ? 'sidebar open' : 'sidebar'}>
         <div className="brand">Hospital Management</div>
         <nav onClick={() => setOpen(false)}>
-          {pages.map((page) => (
-            <NavLink key={page.path} to={page.path} end>
+          {pages.filter((page) => page.label).map((page) => (
+            <NavLink key={page.path} to={page.path} end={page.path === '/'}>
               {page.label}
             </NavLink>
           ))}

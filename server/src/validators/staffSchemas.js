@@ -3,26 +3,8 @@ import { ATTENDANCE_STATUSES } from '../models/Attendance.js';
 import { WEEK_DAYS } from '../models/Doctor.js';
 import { LEAVE_STATUSES, LEAVE_TYPES } from '../models/Leave.js';
 import { toMinutes } from '../utils/time.js';
+import { active, date, id, phone, text, update } from './fields.js';
 import { idSchema, listQuery } from './schemas.js';
-
-const text = (label, max) =>
-  z
-    .string({ error: `${label} is required` })
-    .trim()
-    .min(1, `${label} is required`)
-    .max(max, `${label} is too long`);
-
-const id = (label) => z.string({ error: `Choose ${label}` }).regex(/^[a-f0-9]{24}$/i, `Choose ${label}`);
-const active = z.boolean({ error: 'Active must be true or false' });
-
-const date = (label) =>
-  z.iso.date({ error: `${label} must be a valid date (YYYY-MM-DD)` });
-
-const update = (shape) =>
-  z
-    .strictObject(shape)
-    .partial()
-    .refine((v) => Object.keys(v).length > 0, 'Nothing to update');
 
 // Departments
 const departmentFields = {
@@ -45,10 +27,7 @@ const employeeFields = {
   fullName: text('Full name', 100),
   jobTitle: text('Job title', 80),
   departmentId: id('a department'),
-  phone: z
-    .string({ error: 'Phone is required' })
-    .trim()
-    .regex(/^\+?[0-9 ()-]{7,20}$/, 'Enter a valid phone number'),
+  phone,
   email: z.union([z.literal(''), z.email()], { error: 'Enter a valid email address' }),
   // null removes the link to a user account.
   userId: id('a user account').nullable(),

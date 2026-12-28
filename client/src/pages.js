@@ -6,12 +6,17 @@ import Departments from './pages/Departments.jsx';
 import Doctors from './pages/Doctors.jsx';
 import Employees from './pages/Employees.jsx';
 import Leave from './pages/Leave.jsx';
+import PatientProfile from './pages/PatientProfile.jsx';
+import Patients from './pages/Patients.jsx';
 import Users from './pages/Users.jsx';
 
 // The sidebar and the routes are both built from this list. This only controls
 // what is shown; the server checks every permission itself.
 export const PAGES = [
   { path: '/', label: 'Dashboard', component: Dashboard },
+  { path: '/patients', label: 'Patients', component: Patients, permission: 'patients:view' },
+  // Opened from the patient list, so it has no sidebar link.
+  { path: '/patients/:id', component: PatientProfile, permission: 'patients:view' },
   { path: '/departments', label: 'Departments', component: Departments, permission: 'staff:manage' },
   { path: '/employees', label: 'Employees', component: Employees, permission: 'staff:manage' },
   { path: '/doctors', label: 'Doctors', component: Doctors, permission: 'staff:manage' },

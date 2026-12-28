@@ -38,7 +38,9 @@ describe('role access', () => {
     'refuses every administrator route to %s',
     async (key) => {
       const c = await signedIn(app, `u_${key}`);
-      expect((await c.get('/api/auth/me')).body.user.permissions).toEqual([]);
+      const { permissions } = (await c.get('/api/auth/me')).body.user;
+      expect(permissions).not.toContain('users:manage');
+      expect(permissions).not.toContain('audit:view');
       for (const [method, url] of adminRoutes) {
         const res = await c[method](url, {});
         expect(res.status, `${method} ${url}`).toBe(403);

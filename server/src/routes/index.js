@@ -5,6 +5,7 @@ import * as users from '../controllers/userController.js';
 import { requirePermission } from '../middleware/auth.js';
 import { HttpError } from '../utils/errors.js';
 import { authRoutes } from './authRoutes.js';
+import { patientRoutes } from './patientRoutes.js';
 import { staffRoutes } from './staffRoutes.js';
 
 export function apiRoutes(options) {
@@ -20,6 +21,7 @@ export function apiRoutes(options) {
   router.get('/audit-logs', requirePermission(PERMISSIONS.VIEW_AUDIT_LOG), getAuditLogs);
 
   router.use(staffRoutes());
+  router.use(patientRoutes());
 
   router.use(() => {
     throw new HttpError(404, 'Not found');

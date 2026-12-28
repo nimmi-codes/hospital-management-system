@@ -3,7 +3,7 @@ import Pagination from './Pagination.jsx';
 import { Empty, ErrorState, Loading } from './States.jsx';
 import { useList } from './useList.js';
 
-// A searchable, paginated table with a "new" button and per-row dialogs.
+// A searchable, paginated table with an optional "new" button and per-row dialogs.
 export default function ResourcePage({
   title,
   path,
@@ -34,7 +34,7 @@ export default function ResourcePage({
     <>
       <div className="page-header">
         <h1>{title}</h1>
-        <button onClick={() => open('edit')}>{newLabel}</button>
+        {newLabel && <button onClick={() => open('edit')}>{newLabel}</button>}
       </div>
       {message && (
         <p className="success" role="status">

@@ -50,6 +50,13 @@ export async function client(app) {
     patch: send('patch'),
     put: send('put'),
     delete: send('delete'),
+    upload: (url, fileName, content, type = 'application/octet-stream') =>
+      agent
+        .post(url)
+        .set('X-CSRF-Token', token)
+        .set('Content-Type', type)
+        .set('X-File-Name', encodeURIComponent(fileName))
+        .send(content),
     async login(username, password = PASSWORD) {
       const res = await send('post')('/api/auth/login', { username, password });
       if (res.body.csrfToken) token = res.body.csrfToken;
