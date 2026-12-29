@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Modal from './Modal.jsx';
 
 // A form in a dialog that shows the server's validation errors.
-export default function FormModal({ title, submitLabel = 'Save', onSubmit, onClose, children }) {
+export default function FormModal({ title, submitLabel = 'Save', wide, onSubmit, onClose, children }) {
   const [errors, setErrors] = useState({});
   const [busy, setBusy] = useState(false);
 
@@ -19,7 +19,7 @@ export default function FormModal({ title, submitLabel = 'Save', onSubmit, onClo
   };
 
   return (
-    <Modal title={title} onClose={onClose}>
+    <Modal title={title} wide={wide} onClose={onClose}>
       <form onSubmit={submit} noValidate>
         {errors.form && (
           <p className="alert" role="alert">

@@ -2,7 +2,6 @@ import mongoose from 'mongoose';
 import { PERMISSIONS } from '../config/roles.js';
 import { Appointment } from '../models/Appointment.js';
 import { Doctor, WEEK_DAYS } from '../models/Doctor.js';
-import { Employee } from '../models/Employee.js';
 import { Leave } from '../models/Leave.js';
 import { rejectDuplicates } from '../utils/duplicate.js';
 import { HttpError } from '../utils/errors.js';
@@ -10,7 +9,8 @@ import { paginate } from '../utils/pagination.js';
 import { minuteNow, today, toTime } from '../utils/time.js';
 import { withTransaction } from '../utils/transaction.js';
 import { recordAudit } from './auditService.js';
-import { listDoctors } from './doctorService.js';
+import { findAdmittedAppointments } from './admissionService.js';
+import { listDoctors, requireOwnDoctor } from './doctorService.js';
 import { findPatient } from './patientService.js';
 
 const SLOT_TAKEN = 'That time is not available. Choose another one.';
@@ -61,16 +61,9 @@ const toPublicAppointment = (a) => ({
 });
 
 // Limits what a user can reach: everything, or only their own as a doctor.
-async function visibleTo(user) {
+export async function visibleTo(user) {
   if (user.role.permissions.includes(PERMISSIONS.VIEW_APPOINTMENTS)) return {};
-  const employee = await Employee.findOne({ user: user._id });
-  const doctor = employee && (await Doctor.findOne({ employee: employee._id }));
-  if (!doctor) {
-    throw new HttpError(403, 'Your account is not linked to a doctor record. Ask the Administrator to link it.', {
-      code: 'NO_DOCTOR_RECORD',
-    });
-  }
-  return { doctor: doctor._id };
+  return { doctor: (await requireOwnDoctor(user))._id };
 }
 
 async function rangeFilter(user, { from, to, doctorId }) {
@@ -109,7 +102,15 @@ export async function listPatientAppointments(user, { patientId, page, limit }) 
     { page, limit },
     { sort: { date: -1, startMinute: -1, _id: -1 }, populate: POPULATE },
   );
-  return { ...result, items: result.items.map(toPublicAppointment) };
+  // An appointment without an admission is an outpatient visit.
+  const admitted = await findAdmittedAppointments(result.items.map((a) => a._id));
+  return {
+    ...result,
+    items: result.items.map((a) => ({
+      ...toPublicAppointment(a),
+      visitType: admitted.has(String(a._id)) ? 'inpatient' : 'outpatient',
+    })),
+  };
 }
 
 // Free slots of a doctor on a date, or the reason there are none.

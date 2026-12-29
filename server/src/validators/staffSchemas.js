@@ -3,7 +3,7 @@ import { ATTENDANCE_STATUSES } from '../models/Attendance.js';
 import { WEEK_DAYS } from '../models/Doctor.js';
 import { LEAVE_STATUSES, LEAVE_TYPES } from '../models/Leave.js';
 import { toMinutes } from '../utils/time.js';
-import { active, date, id, phone, text, update } from './fields.js';
+import { active, date, id, money, phone, text, update } from './fields.js';
 import { idSchema, listQuery } from './schemas.js';
 
 // Departments
@@ -39,19 +39,11 @@ export const createEmployeeSchema = z.strictObject({
 });
 export const updateEmployeeSchema = update({ ...employeeFields, active });
 
-// Doctors. The fee arrives as text, such as "1500.50", and is stored as cents.
-const fee = z
-  .string({ error: 'Consultation fee is required' })
-  .trim()
-  .regex(/^\d{1,9}(\.\d{1,2})?$/, 'Consultation fee must be an amount such as 1500 or 1500.50')
-  .transform((value) => {
-    const [whole, cents = ''] = value.split('.');
-    return Number(whole) * 100 + Number(cents.padEnd(2, '0'));
-  });
+// Doctors
 const doctorFields = {
   specialization: text('Specialization', 100),
   departmentId: id('a department'),
-  consultationFee: fee,
+  consultationFee: money('Consultation fee'),
 };
 export const createDoctorSchema = z.strictObject({ employeeId: id('an employee'), ...doctorFields });
 export const updateDoctorSchema = update({ ...doctorFields, active });

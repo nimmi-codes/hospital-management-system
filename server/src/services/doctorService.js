@@ -43,6 +43,20 @@ export async function listDoctors({ q, page, limit, activeOnly }) {
   return { ...result, items: result.items.map(toPublicDoctor) };
 }
 
+// The doctor record behind a user account, or null.
+export async function findOwnDoctor(user) {
+  const employee = await Employee.findOne({ user: user._id });
+  return employee && Doctor.findOne({ employee: employee._id });
+}
+
+export async function requireOwnDoctor(user) {
+  const doctor = await findOwnDoctor(user);
+  if (doctor) return doctor;
+  throw new HttpError(403, 'Your account is not linked to a doctor record. Ask the Administrator to link it.', {
+    code: 'NO_DOCTOR_RECORD',
+  });
+}
+
 async function requireActiveEmployee(id, session) {
   const employee = await Employee.findById(id).session(session);
   if (!employee?.active) {

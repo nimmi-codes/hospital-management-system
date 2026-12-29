@@ -68,7 +68,7 @@ export default function ResourcePage({
                 {columns.map((column) => (
                   <th key={column.label}>{column.label}</th>
                 ))}
-                <th>Actions</th>
+                {rowActions && <th>Actions</th>}
               </tr>
             </thead>
             <tbody>
@@ -79,9 +79,11 @@ export default function ResourcePage({
                       {column.render(item)}
                     </td>
                   ))}
-                  <td data-label="Actions">
-                    <div className="row-actions">{rowActions(item, open)}</div>
-                  </td>
+                  {rowActions && (
+                    <td data-label="Actions">
+                      <div className="row-actions">{rowActions(item, open)}</div>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>

@@ -68,6 +68,7 @@ th { font-size: 0.85rem; color: var(--muted); }
 .pagination { display: flex; justify-content: center; align-items: center; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
 
 dialog { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; width: min(92vw, 420px); }
+dialog.wide { width: min(94vw, 760px); }
 dialog::backdrop { background: rgb(16 42 67 / 0.5); }
 .actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
 
@@ -98,7 +99,22 @@ dialog::backdrop { background: rgb(16 42 67 / 0.5); }
 .month button.outside { opacity: 0.5; }
 .month .count { font-size: 0.8rem; background: #e6f2f8; border-radius: 99px; padding: 0.1rem 0.5rem; }
 
-@media (max-width: 800px) {
+textarea { font: inherit; width: 100%; padding: 0.5rem 0.75rem; border-radius: 6px; border: 1px solid var(--border); resize: vertical; }
+.medicine-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 0.75rem; border: 1px solid var(--border); border-radius: 6px; margin: 0 0 0.75rem; padding: 0.75rem; }
+.medicine-row > :first-child, .medicine-row > button { grid-column: 1 / -1; }
+.report h2 { margin: 1.5rem 0 0.5rem; }
+.long-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.signature { margin-top: 3rem; }
+
+@media print {
+  .sidebar, .topbar, .no-print { display: none !important; }
+  .layout { display: block; }
+  .content { padding: 0; overflow: visible; }
+  :root, .card, table { background: #fff; }
+  .report.card { border: 0; padding: 0; }
+}
+
+@media screen and (max-width: 800px) {
   .week { grid-template-columns: 1fr; }
   .month .count span { display: none; }
   .layout { display: block; }

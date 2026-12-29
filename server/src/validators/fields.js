@@ -25,3 +25,14 @@ export const phone = z
   .trim()
   .regex(/^\+?[0-9 ()-]{7,20}$/, 'Enter a valid phone number')
   .refine((v) => v.replace(/\D/g, '').length >= 7, 'Enter a valid phone number');
+
+// Arrives as text, such as "1500.50", and becomes whole cents.
+export const money = (label) =>
+  z
+    .string({ error: `${label} is required` })
+    .trim()
+    .regex(/^\d{1,9}(\.\d{1,2})?$/, `${label} must be an amount such as 1500 or 1500.50`)
+    .transform((value) => {
+      const [whole, cents = ''] = value.split('.');
+      return Number(whole) * 100 + Number(cents.padEnd(2, '0'));
+    });

@@ -14,6 +14,16 @@ export const PERMISSIONS = {
   MANAGE_APPOINTMENTS: 'appointments:manage',
   // For doctors: see their own appointments and update their status.
   OWN_APPOINTMENTS: 'appointments:own',
+  // Diagnosis, treatment, notes and prescriptions. Never for receptionists.
+  VIEW_RECORDS: 'records:view',
+  // Write records for own visits and edit own records.
+  WRITE_RECORDS: 'records:write',
+  WRITE_ANY_RECORD: 'records:write-any',
+  VIEW_MEDICINES: 'medicines:view',
+  MANAGE_MEDICINES: 'medicines:manage',
+  VIEW_ADMISSIONS: 'admissions:view',
+  ADMIT_PATIENTS: 'admissions:admit',
+  DISCHARGE_PATIENTS: 'admissions:discharge',
 };
 
 const P = PERMISSIONS;
@@ -22,8 +32,32 @@ const P = PERMISSIONS;
 // Later phases add their permissions here (see docs/RULES.md).
 export const ROLES = [
   { key: 'administrator', name: 'Administrator', permissions: Object.values(PERMISSIONS) },
-  { key: 'doctor', name: 'Doctor', permissions: [P.VIEW_PATIENTS, P.VIEW_DOCUMENTS, P.OWN_APPOINTMENTS] },
-  { key: 'nurse', name: 'Nurse', permissions: [P.VIEW_PATIENTS, P.VIEW_DOCUMENTS, P.VIEW_APPOINTMENTS] },
+  {
+    key: 'doctor',
+    name: 'Doctor',
+    permissions: [
+      P.VIEW_PATIENTS,
+      P.VIEW_DOCUMENTS,
+      P.OWN_APPOINTMENTS,
+      P.VIEW_RECORDS,
+      P.WRITE_RECORDS,
+      P.VIEW_MEDICINES,
+      P.VIEW_ADMISSIONS,
+      P.ADMIT_PATIENTS,
+      P.DISCHARGE_PATIENTS,
+    ],
+  },
+  {
+    key: 'nurse',
+    name: 'Nurse',
+    permissions: [
+      P.VIEW_PATIENTS,
+      P.VIEW_DOCUMENTS,
+      P.VIEW_APPOINTMENTS,
+      P.VIEW_RECORDS,
+      P.VIEW_ADMISSIONS,
+    ],
+  },
   {
     key: 'receptionist',
     name: 'Receptionist',
@@ -33,10 +67,12 @@ export const ROLES = [
       P.UPLOAD_DOCUMENTS,
       P.VIEW_APPOINTMENTS,
       P.MANAGE_APPOINTMENTS,
+      P.VIEW_ADMISSIONS,
+      P.ADMIT_PATIENTS,
     ],
   },
   { key: 'lab_staff', name: 'Laboratory Staff', permissions: [] },
-  { key: 'pharmacist', name: 'Pharmacist', permissions: [] },
+  { key: 'pharmacist', name: 'Pharmacist', permissions: [P.VIEW_MEDICINES, P.MANAGE_MEDICINES] },
   { key: 'accountant', name: 'Accountant', permissions: [] },
 ];
 

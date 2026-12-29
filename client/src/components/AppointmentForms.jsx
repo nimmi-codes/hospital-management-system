@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth/AuthContext.jsx';
 import { formatDate, formatStatus, todayIn } from '../format.js';
+import AdmissionForm from './AdmissionForm.jsx';
 import Field from './Field.jsx';
 import FormModal from './FormModal.jsx';
 import Modal from './Modal.jsx';
@@ -140,6 +142,8 @@ export function AppointmentDialog({ appointment, onSaved, onClose }) {
   const [state, setState] = useState({});
   const canManage = permissions.includes('appointments:manage');
   const canChangeStatus = canManage || permissions.includes('appointments:own');
+  const canAdmit =
+    permissions.includes('admissions:admit') && ['checked_in', 'completed'].includes(appointment.status);
   const next = canChangeStatus ? appointment.nextStatuses : [];
 
   const setStatus = async (status) => {
@@ -153,6 +157,7 @@ export function AppointmentDialog({ appointment, onSaved, onClose }) {
   };
 
   if (mode === 'reschedule') return <RescheduleForm appointment={appointment} onSaved={onSaved} onClose={onClose} />;
+  if (mode === 'admit') return <AdmissionForm appointment={appointment} onSaved={onSaved} onClose={onClose} />;
   if (mode === 'cancel') return <CancelForm appointment={appointment} onSaved={onSaved} onClose={onClose} />;
 
   return (
@@ -165,7 +170,9 @@ export function AppointmentDialog({ appointment, onSaved, onClose }) {
       <dl className="details">
         <dt>Patient</dt>
         <dd>
-          {appointment.patient.fullName} ({appointment.patient.patientNumber})
+          <Link to={`/patients/${appointment.patient.id}`}>
+            {appointment.patient.fullName} ({appointment.patient.patientNumber})
+          </Link>
         </dd>
         <dt>Doctor</dt>
         <dd>
@@ -195,6 +202,11 @@ export function AppointmentDialog({ appointment, onSaved, onClose }) {
         {canManage && appointment.status === 'scheduled' && (
           <button className="secondary" onClick={() => setMode('reschedule')}>
             Reschedule
+          </button>
+        )}
+        {canAdmit && (
+          <button className="secondary" onClick={() => setMode('admit')}>
+            Admit patient
           </button>
         )}
         {next.includes('cancelled') && (

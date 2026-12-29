@@ -1,3 +1,4 @@
+import Admissions from './pages/Admissions.jsx';
 import Appointments from './pages/Appointments.jsx';
 import Attendance from './pages/Attendance.jsx';
 import AuditLog from './pages/AuditLog.jsx';
@@ -7,6 +8,8 @@ import Departments from './pages/Departments.jsx';
 import Doctors from './pages/Doctors.jsx';
 import Employees from './pages/Employees.jsx';
 import Leave from './pages/Leave.jsx';
+import MedicalReport from './pages/MedicalReport.jsx';
+import Medicines from './pages/Medicines.jsx';
 import PatientProfile from './pages/PatientProfile.jsx';
 import Patients from './pages/Patients.jsx';
 import Users from './pages/Users.jsx';
@@ -25,6 +28,10 @@ export const PAGES = [
     component: Appointments,
     permissions: ['appointments:view', 'appointments:own'],
   },
+  { path: '/admissions', label: 'Admissions', component: Admissions, permissions: ['admissions:view'] },
+  // Opened from a patient's history.
+  { path: '/medical-records/:id', component: MedicalReport, permissions: ['records:view'] },
+  { path: '/medicines', label: 'Medicines', component: Medicines, permissions: ['medicines:view'] },
   { path: '/departments', label: 'Departments', component: Departments, permissions: ['staff:manage'] },
   { path: '/employees', label: 'Employees', component: Employees, permissions: ['staff:manage'] },
   { path: '/doctors', label: 'Doctors', component: Doctors, permissions: ['staff:manage'] },

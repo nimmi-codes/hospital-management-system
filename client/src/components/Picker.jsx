@@ -60,6 +60,7 @@ export default function Picker({ label, path, value, current, toOption, onChange
 
 export const patientOption = (p) => ({ id: p.id, label: `${p.fullName} (${p.patientNumber})` });
 export const doctorOption = (d) => ({ id: d.id, label: `${d.fullName} (${d.specialization})` });
+export const medicineOption = (m) => ({ id: m.id, label: `${m.name} ${m.strength} (${m.form})` });
 export const departmentOption = (d) => ({ id: d.id, label: d.name });
 export const employeeOption = (e) => ({
   id: e.id,

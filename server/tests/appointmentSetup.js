@@ -1,7 +1,11 @@
 import { afterAll, afterEach, beforeAll, beforeEach, expect, vi } from 'vitest';
+import { Admission } from '../src/models/Admission.js';
 import { Appointment } from '../src/models/Appointment.js';
 import { AuditLog } from '../src/models/AuditLog.js';
 import { Leave } from '../src/models/Leave.js';
+import { MedicalRecord } from '../src/models/MedicalRecord.js';
+import { MedicalRecordVersion } from '../src/models/MedicalRecordVersion.js';
+import { Prescription } from '../src/models/Prescription.js';
 import { createDepartment } from '../src/services/departmentService.js';
 import { createDoctor, saveSchedule } from '../src/services/doctorService.js';
 import { createEmployee } from '../src/services/employeeService.js';
@@ -46,7 +50,7 @@ async function addDoctor(number, departmentId, user) {
 const person = (fullName) => ({ fullName, dateOfBirth: '1980-05-17', gender: 'male', phone: '0712345678', address: '' });
 
 // Two doctors who work Monday 09:00-12:00 (15 min) and Tuesday 09:00-10:10
-// (30 min), and two patients. Appointments and leave are cleared for each test.
+// (30 min), and two patients. Visits and records are cleared for each test.
 export function useAppointmentApp(name) {
   beforeAll(async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: NOW });
@@ -63,7 +67,8 @@ export function useAppointmentApp(name) {
   });
   beforeEach(async () => {
     vi.setSystemTime(NOW);
-    await Promise.all([Appointment, Leave, AuditLog].map((model) => model.deleteMany({})));
+    const models = [Admission, Appointment, AuditLog, Leave, MedicalRecord, MedicalRecordVersion, Prescription];
+    await Promise.all(models.map((model) => model.deleteMany({})));
   });
   afterEach(() => vi.setSystemTime(NOW));
   afterAll(async () => {
@@ -91,3 +96,15 @@ export async function freeSlots(date, extra = '') {
   const { body } = await desk.get(`/api/appointments/slots?doctorId=${doctor.id}&date=${date}${extra}`);
   return { ...body, starts: body.slots.map((s) => s.start) };
 }
+
+// An appointment put straight into the database, already attended.
+export const attended = (extra = {}) =>
+  Appointment.create({
+    patient: patient.id,
+    doctor: doctor.id,
+    date: TODAY,
+    startMinute: 540,
+    endMinute: 555,
+    status: 'checked_in',
+    ...extra,
+  });

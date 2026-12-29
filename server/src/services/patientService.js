@@ -29,16 +29,23 @@ async function nextPatientNumber() {
   return `P${String(value).padStart(6, '0')}`;
 }
 
-export async function listPatients({ q, page, limit }) {
+function patientFilter(q) {
   const filter = searchFilter(q, ['patientNumber', 'fullName']);
   // Compare digits only. The leading 0 is dropped so 071… also finds +94 71….
   if (/^[+\d ()-]+$/.test(q)) {
     const digits = digitsOf(q).replace(/^0/, '');
     if (digits.length >= 3) filter.$or.push({ phoneDigits: new RegExp(digits) });
   }
-  const result = await paginate(Patient, filter, { page, limit }, { sort: { fullName: 1, _id: 1 } });
+  return filter;
+}
+
+export async function listPatients({ q, page, limit }) {
+  const result = await paginate(Patient, patientFilter(q), { page, limit }, { sort: { fullName: 1, _id: 1 } });
   return { ...result, items: result.items.map(toPublicPatient) };
 }
+
+// IDs of matching patients, for searching related lists.
+export const findPatientIds = (q) => Patient.find(patientFilter(q)).distinct('_id');
 
 export async function findPatient(id, session = null) {
   const patient = await Patient.findById(id).session(session);
