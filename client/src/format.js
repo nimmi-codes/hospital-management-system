@@ -22,6 +22,12 @@ export const addMonths = (date, months) => {
 export const formatDate = (date, options = { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) =>
   new Intl.DateTimeFormat('en-GB', { ...options, timeZone: 'UTC' }).format(new Date(date));
 
+export const formatRange = ({ normalLow, normalHigh, unit }) => {
+  if (normalLow === null) return `Up to ${normalHigh} ${unit}`;
+  if (normalHigh === null) return `${normalLow} or more ${unit}`;
+  return `${normalLow}–${normalHigh} ${unit}`;
+};
+
 export const formatStatus = (status) => capitalise(status.replace('_', ' '));
 
 export const formatDateTime = (value, timeZone) =>

@@ -24,6 +24,16 @@ export const PERMISSIONS = {
   VIEW_ADMISSIONS: 'admissions:view',
   ADMIT_PATIENTS: 'admissions:admit',
   DISCHARGE_PATIENTS: 'admissions:discharge',
+  VIEW_LAB_TESTS: 'lab-tests:view',
+  MANAGE_LAB_TESTS: 'lab-tests:manage',
+  // Requests without their results.
+  VIEW_LAB_REQUESTS: 'lab:view',
+  // Values, remarks and reports.
+  VIEW_LAB_RESULTS: 'lab:results',
+  REQUEST_LAB_TESTS: 'lab:request',
+  COLLECT_SAMPLES: 'lab:collect',
+  // Enter and correct results, and cancel any request.
+  ENTER_LAB_RESULTS: 'lab:enter',
 };
 
 const P = PERMISSIONS;
@@ -45,6 +55,10 @@ export const ROLES = [
       P.VIEW_ADMISSIONS,
       P.ADMIT_PATIENTS,
       P.DISCHARGE_PATIENTS,
+      P.VIEW_LAB_TESTS,
+      P.VIEW_LAB_REQUESTS,
+      P.VIEW_LAB_RESULTS,
+      P.REQUEST_LAB_TESTS,
     ],
   },
   {
@@ -56,6 +70,8 @@ export const ROLES = [
       P.VIEW_APPOINTMENTS,
       P.VIEW_RECORDS,
       P.VIEW_ADMISSIONS,
+      P.VIEW_LAB_REQUESTS,
+      P.COLLECT_SAMPLES,
     ],
   },
   {
@@ -71,7 +87,11 @@ export const ROLES = [
       P.ADMIT_PATIENTS,
     ],
   },
-  { key: 'lab_staff', name: 'Laboratory Staff', permissions: [] },
+  {
+    key: 'lab_staff',
+    name: 'Laboratory Staff',
+    permissions: [P.VIEW_LAB_REQUESTS, P.VIEW_LAB_RESULTS, P.COLLECT_SAMPLES, P.ENTER_LAB_RESULTS],
+  },
   { key: 'pharmacist', name: 'Pharmacist', permissions: [P.VIEW_MEDICINES, P.MANAGE_MEDICINES] },
   { key: 'accountant', name: 'Accountant', permissions: [] },
 ];

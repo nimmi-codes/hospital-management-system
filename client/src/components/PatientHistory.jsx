@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext.jsx';
-import { capitalise, formatDate, formatStatus } from '../format.js';
+import { capitalise, formatDate, formatDateTime, formatRange, formatStatus } from '../format.js';
+import LabRequestForm from './LabRequestForm.jsx';
+import LabResult from './LabResult.jsx';
 import Pagination from './Pagination.jsx';
 import RecordForm from './RecordForm.jsx';
 import { Empty, ErrorState, Loading } from './States.jsx';
@@ -109,6 +111,65 @@ function RecordHistory({ patientId, canWrite }) {
   );
 }
 
+function LabHistory({ patientId, canRequest }) {
+  const { timezone } = useAuth();
+  const list = useList('/lab/results', { patientId });
+  const [requesting, setRequesting] = useState(false);
+  const [message, setMessage] = useState('');
+
+  return (
+    <>
+      <div className="page-header">
+        <h3>Laboratory results</h3>
+        {canRequest && (
+          <button
+            onClick={() => {
+              setMessage('');
+              setRequesting(true);
+            }}
+          >
+            Request lab tests
+          </button>
+        )}
+      </div>
+      {message && (
+        <p className="success" role="status">
+          {message}
+        </p>
+      )}
+      <HistoryTable
+        list={list}
+        empty="No completed lab results yet."
+        columns={[
+          { label: 'Completed', render: (r) => formatDateTime(r.result.enteredAt, timezone) },
+          { label: 'Test', render: (r) => r.name },
+          { label: 'Result', render: (r) => <LabResult request={r} /> },
+          { label: 'Normal range', render: (r) => formatRange(r) },
+          { label: 'Remarks', render: (r) => r.result.remarks || '—' },
+          {
+            label: 'Actions',
+            render: (r) => (
+              <Link className="button-link" to={`/lab-reports/${r.orderId}`}>
+                Lab report
+              </Link>
+            ),
+          },
+        ]}
+      />
+      {requesting && (
+        <LabRequestForm
+          patientId={patientId}
+          onSaved={() => {
+            setRequesting(false);
+            setMessage('Lab tests requested. Results appear here when they are completed.');
+          }}
+          onClose={() => setRequesting(false)}
+        />
+      )}
+    </>
+  );
+}
+
 function AppointmentHistory({ patientId, ownOnly }) {
   const list = useList('/appointments', { patientId });
   return (
@@ -154,7 +215,7 @@ function AdmissionHistory({ patientId }) {
   );
 }
 
-// View History. Later phases add lab and pharmacy here.
+// View History. A later phase adds pharmacy here.
 export default function PatientHistory({ patientId }) {
   const { permissions } = useAuth().user;
   const can = (permission) => permissions.includes(permission);
@@ -163,6 +224,7 @@ export default function PatientHistory({ patientId }) {
     <section className="section">
       <h2>View History</h2>
       {can('records:view') && <RecordHistory patientId={patientId} canWrite={can('records:write')} />}
+      {can('lab:results') && <LabHistory patientId={patientId} canRequest={can('lab:request')} />}
       <AppointmentHistory patientId={patientId} ownOnly={!can('appointments:view')} />
       {can('admissions:view') && <AdmissionHistory patientId={patientId} />}
     </section>

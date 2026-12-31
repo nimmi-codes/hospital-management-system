@@ -18,6 +18,6 @@ npm run seed           # creates the first Administrator
 | --- | --- |
 | `npm run dev` | Development: open http://localhost:5173 |
 | `npm run build` then `npm start` | Production: Express serves the app and the API on `PORT` |
-| `npm test` | Automated tests, on your Atlas cluster in separate `hms_test_*` databases (your app database is not touched) |
+| `npm test` | Automated tests, on your Atlas cluster in separate `hms_test_*` databases that are removed afterwards (your app database is not touched) |
 
 In production the session cookie is `Secure`, so the app must be reached over HTTPS. Put it behind a TLS reverse proxy and set `TRUST_PROXY=1`.

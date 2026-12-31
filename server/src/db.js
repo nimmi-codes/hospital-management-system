@@ -7,6 +7,8 @@ import { Counter } from './models/Counter.js';
 import { Department } from './models/Department.js';
 import { Doctor } from './models/Doctor.js';
 import { Employee } from './models/Employee.js';
+import { LabRequest } from './models/LabRequest.js';
+import { LabTest } from './models/LabTest.js';
 import { Leave } from './models/Leave.js';
 import { LoginAttempt } from './models/LoginAttempt.js';
 import { MedicalRecord } from './models/MedicalRecord.js';
@@ -31,6 +33,8 @@ export async function connectDatabase(uri) {
     Department,
     Doctor,
     Employee,
+    LabRequest,
+    LabTest,
     Leave,
     LoginAttempt,
     MedicalRecord,

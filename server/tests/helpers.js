@@ -25,9 +25,12 @@ export async function resetData() {
   await Promise.all(collections.filter((c) => c.collectionName !== 'roles').map((c) => c.deleteMany({})));
 }
 
+// Removes the whole test database: Atlas limits the number of collections.
 export async function stopTestApp() {
-  if (!mongoose.connection.db) return; // never connected
-  await resetData();
+  const { db, name } = mongoose.connection;
+  if (!db) return; // never connected
+  if (!name.startsWith('hms_test_')) throw new Error(`Refusing to drop ${name}`);
+  await db.dropDatabase();
   await mongoose.disconnect();
 }
 

@@ -7,6 +7,9 @@ import Dashboard from './pages/Dashboard.jsx';
 import Departments from './pages/Departments.jsx';
 import Doctors from './pages/Doctors.jsx';
 import Employees from './pages/Employees.jsx';
+import LabReport from './pages/LabReport.jsx';
+import LabTests from './pages/LabTests.jsx';
+import Laboratory from './pages/Laboratory.jsx';
 import Leave from './pages/Leave.jsx';
 import MedicalReport from './pages/MedicalReport.jsx';
 import Medicines from './pages/Medicines.jsx';
@@ -31,6 +34,10 @@ export const PAGES = [
   { path: '/admissions', label: 'Admissions', component: Admissions, permissions: ['admissions:view'] },
   // Opened from a patient's history.
   { path: '/medical-records/:id', component: MedicalReport, permissions: ['records:view'] },
+  { path: '/laboratory', label: 'Laboratory', component: Laboratory, permissions: ['lab:view'] },
+  // Opened from the laboratory list or a patient's history.
+  { path: '/lab-reports/:orderId', component: LabReport, permissions: ['lab:results'] },
+  { path: '/lab-tests', label: 'Lab Tests', component: LabTests, permissions: ['lab-tests:manage'] },
   { path: '/medicines', label: 'Medicines', component: Medicines, permissions: ['medicines:view'] },
   { path: '/departments', label: 'Departments', component: Departments, permissions: ['staff:manage'] },
   { path: '/employees', label: 'Employees', component: Employees, permissions: ['staff:manage'] },

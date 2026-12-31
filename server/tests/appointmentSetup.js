@@ -2,6 +2,7 @@ import { afterAll, afterEach, beforeAll, beforeEach, expect, vi } from 'vitest';
 import { Admission } from '../src/models/Admission.js';
 import { Appointment } from '../src/models/Appointment.js';
 import { AuditLog } from '../src/models/AuditLog.js';
+import { LabRequest } from '../src/models/LabRequest.js';
 import { Leave } from '../src/models/Leave.js';
 import { MedicalRecord } from '../src/models/MedicalRecord.js';
 import { MedicalRecordVersion } from '../src/models/MedicalRecordVersion.js';
@@ -67,7 +68,7 @@ export function useAppointmentApp(name) {
   });
   beforeEach(async () => {
     vi.setSystemTime(NOW);
-    const models = [Admission, Appointment, AuditLog, Leave, MedicalRecord, MedicalRecordVersion, Prescription];
+    const models = [Admission, Appointment, AuditLog, LabRequest, Leave, MedicalRecord, MedicalRecordVersion, Prescription];
     await Promise.all(models.map((model) => model.deleteMany({})));
   });
   afterEach(() => vi.setSystemTime(NOW));
