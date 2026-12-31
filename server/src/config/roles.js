@@ -21,6 +21,10 @@ export const PERMISSIONS = {
   WRITE_ANY_RECORD: 'records:write-any',
   VIEW_MEDICINES: 'medicines:view',
   MANAGE_MEDICINES: 'medicines:manage',
+  // Batches, stock changes, expiry and low-stock lists.
+  MANAGE_STOCK: 'stock:manage',
+  // See and dispense prescriptions, without the diagnosis.
+  PROCESS_PRESCRIPTIONS: 'prescriptions:process',
   VIEW_ADMISSIONS: 'admissions:view',
   ADMIT_PATIENTS: 'admissions:admit',
   DISCHARGE_PATIENTS: 'admissions:discharge',
@@ -92,7 +96,11 @@ export const ROLES = [
     name: 'Laboratory Staff',
     permissions: [P.VIEW_LAB_REQUESTS, P.VIEW_LAB_RESULTS, P.COLLECT_SAMPLES, P.ENTER_LAB_RESULTS],
   },
-  { key: 'pharmacist', name: 'Pharmacist', permissions: [P.VIEW_MEDICINES, P.MANAGE_MEDICINES] },
+  {
+    key: 'pharmacist',
+    name: 'Pharmacist',
+    permissions: [P.VIEW_MEDICINES, P.MANAGE_MEDICINES, P.MANAGE_STOCK, P.PROCESS_PRESCRIPTIONS],
+  },
   { key: 'accountant', name: 'Accountant', permissions: [] },
 ];
 

@@ -168,7 +168,7 @@ describe('treatment history and audit', () => {
   });
 
   it('audits records and prescriptions without medical details', async () => {
-    await edit(await write(), { diagnosis: 'Dengue' });
+    await edit(await write(), { diagnosis: 'Dengue', prescription: [item({ quantity: 20 })] });
     const log = await AuditLog.find({ recordType: { $in: ['MedicalRecord', 'Prescription'] } }).lean();
     expect(log.map((e) => `${e.recordType} ${e.action}`).sort()).toEqual([
       'MedicalRecord create',

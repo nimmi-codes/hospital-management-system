@@ -128,6 +128,15 @@ export default function MedicalReport() {
         </small>
       </article>
 
+      {record.prescription && (
+        <p className="no-print">
+          Pharmacy: {record.prescription.status}.{' '}
+          {record.prescription.items
+            .map((i) => `${i.name} ${i.dispensedQuantity} of ${i.quantity}`)
+            .join(', ')}
+        </p>
+      )}
+
       <section className="section no-print">
         <h2>Earlier versions</h2>
         {record.earlierVersions.length === 0 && <Empty>This record has not been edited.</Empty>}

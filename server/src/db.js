@@ -18,6 +18,8 @@ import { Patient } from './models/Patient.js';
 import { PatientDocument } from './models/PatientDocument.js';
 import { Prescription } from './models/Prescription.js';
 import { Role } from './models/Role.js';
+import { StockBatch } from './models/StockBatch.js';
+import { StockMovement } from './models/StockMovement.js';
 import { User } from './models/User.js';
 import { syncRoles } from './services/roleService.js';
 
@@ -44,6 +46,8 @@ export async function connectDatabase(uri) {
     PatientDocument,
     Prescription,
     Role,
+    StockBatch,
+    StockMovement,
     User,
   ];
   await Promise.all(models.map((model) => model.init()));

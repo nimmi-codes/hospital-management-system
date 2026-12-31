@@ -32,6 +32,7 @@ const toPublicItem = (i) => ({
   frequency: i.frequency,
   duration: i.duration,
   quantity: i.quantity,
+  dispensedQuantity: i.dispensedQuantity ?? 0,
 });
 
 // The doctor behind the login. Null only for an administrator without one.
@@ -214,12 +215,19 @@ async function savePrescription(user, record, existing, items, session) {
     existing ?? new Prescription({ record: record._id, patient: record.patient, doctor: record.doctor });
   if (items.length) prescription.set({ items, status: 'pending' });
   else prescription.status = 'cancelled';
+  prescription.revision += 1;
   await prescription.save({ session });
   await recordAudit(
     { actor: user, action: existing ? 'update' : 'create', recordType: 'Prescription', recordId: prescription._id },
     session,
   );
 }
+
+const samePrescription = (before, after) =>
+  before.length === after.length &&
+  before.every((old, i) =>
+    ['medicine', 'dose', 'frequency', 'duration', 'quantity'].every((f) => String(old[f]) === String(after[i][f])),
+  );
 
 export async function updateRecord(user, id, { version, prescription, ...content }) {
   const doctor = await doctorOf(user);
@@ -237,6 +245,15 @@ export async function updateRecord(user, id, { version, prescription, ...content
     const oldItems = existing && existing.status !== 'cancelled' ? existing.items : [];
     const items = await readItems(prescription, new Set(oldItems.map((i) => String(i.medicine))), session);
 
+    // An unchanged prescription is left alone, so it keeps what was dispensed.
+    const changed = !samePrescription(oldItems, items);
+    if (changed && oldItems.some((i) => i.dispensedQuantity > 0)) {
+      throw new HttpError(
+        409,
+        'The pharmacy has already dispensed from this prescription, so its medicines cannot be changed.',
+      );
+    }
+
     await MedicalRecordVersion.create(
       [
         {
@@ -245,7 +262,7 @@ export async function updateRecord(user, id, { version, prescription, ...content
           diagnosis: record.diagnosis,
           treatment: record.treatment,
           notes: record.notes,
-          prescription: oldItems,
+          prescription: oldItems.map((i) => i.toObject()),
           savedBy: record.savedBy,
           savedAt: record.savedAt,
         },
@@ -255,7 +272,7 @@ export async function updateRecord(user, id, { version, prescription, ...content
     record.set({ ...content, version: version + 1, savedBy: user._id, savedAt: new Date() });
     await record.save({ session });
     await recordAudit({ actor: user, action: 'update', recordType: 'MedicalRecord', recordId: id }, session);
-    if (items.length || oldItems.length) await savePrescription(user, record, existing, items, session);
+    if (changed) await savePrescription(user, record, existing, items, session);
   });
   return getRecord(user, id);
 }

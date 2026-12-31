@@ -16,9 +16,11 @@ function MedicineForm({ item, onSaved, onClose }) {
     strength: item?.strength ?? '',
     form: item?.form ?? 'tablet',
     unitPrice: item ? (item.unitPriceCents / 100).toFixed(2) : '',
+    lowStockLevel: String(item?.lowStockLevel ?? 0),
   });
   const save = async () => {
-    await api(item ? `/medicines/${item.id}` : '/medicines', { method: item ? 'PATCH' : 'POST', body: form });
+    const body = { ...form, lowStockLevel: Number(form.lowStockLevel) };
+    await api(item ? `/medicines/${item.id}` : '/medicines', { method: item ? 'PATCH' : 'POST', body });
     onSaved(item ? 'Medicine updated.' : 'Medicine added.');
   };
 
@@ -44,6 +46,13 @@ function MedicineForm({ item, onSaved, onClose }) {
           <Field label={`Unit price (${currency})`} error={errors.unitPrice}>
             <input inputMode="decimal" {...bind('unitPrice')} />
           </Field>
+          <Field
+            label="Low-stock level"
+            error={errors.lowStockLevel}
+            hint="You are warned when usable stock is at or below this quantity."
+          >
+            <input type="number" min="0" {...bind('lowStockLevel')} />
+          </Field>
         </>
       )}
     </FormModal>
@@ -53,6 +62,7 @@ function MedicineForm({ item, onSaved, onClose }) {
 export default function Medicines() {
   const { user, currency } = useAuth();
   const canManage = user.permissions.includes('medicines:manage');
+  const canSeeStock = user.permissions.includes('stock:manage');
 
   return (
     <ResourcePage
@@ -65,6 +75,15 @@ export default function Medicines() {
         { label: 'Strength', render: (m) => m.strength },
         { label: 'Form', render: (m) => capitalise(m.form) },
         { label: 'Unit price', render: (m) => formatMoney(m.unitPriceCents, currency) },
+        ...(canSeeStock
+          ? [
+              {
+                label: 'Usable stock',
+                render: (m) => <span className={m.stock <= m.lowStockLevel ? 'flag' : undefined}>{m.stock}</span>,
+              },
+              { label: 'Low-stock level', render: (m) => m.lowStockLevel },
+            ]
+          : []),
         { label: 'Status', render: (m) => <StatusBadge active={m.active} /> },
       ]}
       rowActions={

@@ -4,42 +4,9 @@ import { useAuth } from '../auth/AuthContext.jsx';
 import { capitalise, formatDate, formatDateTime, formatRange, formatStatus } from '../format.js';
 import LabRequestForm from './LabRequestForm.jsx';
 import LabResult from './LabResult.jsx';
-import Pagination from './Pagination.jsx';
 import RecordForm from './RecordForm.jsx';
-import { Empty, ErrorState, Loading } from './States.jsx';
+import ListTable from './ListTable.jsx';
 import { useList } from './useList.js';
-
-// One paginated table of the history.
-function HistoryTable({ list, columns, empty }) {
-  if (list.error) return <ErrorState message={list.error} onRetry={list.reload} />;
-  if (list.loading) return <Loading />;
-  if (list.data.items.length === 0) return <Empty>{empty}</Empty>;
-  return (
-    <>
-      <table>
-        <thead>
-          <tr>
-            {columns.map((column) => (
-              <th key={column.label}>{column.label}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {list.data.items.map((item) => (
-            <tr key={item.id}>
-              {columns.map((column) => (
-                <td key={column.label} data-label={column.label}>
-                  {column.render(item)}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <Pagination {...list.data} onChange={list.setPage} />
-    </>
-  );
-}
 
 function RecordHistory({ patientId, canWrite }) {
   const list = useList('/medical-records', { patientId });
@@ -66,7 +33,7 @@ function RecordHistory({ patientId, canWrite }) {
           {message}
         </p>
       )}
-      <HistoryTable
+      <ListTable
         list={list}
         empty="No medical records yet."
         columns={[
@@ -81,7 +48,7 @@ function RecordHistory({ patientId, canWrite }) {
               r.prescription
                 ? r.prescription.items.map((i, n) => (
                     <div key={n}>
-                      {i.name} {i.strength}
+                      {i.name} {i.strength}, {i.dispensedQuantity} of {i.quantity} dispensed
                     </div>
                   ))
                 : '—',
@@ -137,7 +104,7 @@ function LabHistory({ patientId, canRequest }) {
           {message}
         </p>
       )}
-      <HistoryTable
+      <ListTable
         list={list}
         empty="No completed lab results yet."
         columns={[
@@ -176,7 +143,7 @@ function AppointmentHistory({ patientId, ownOnly }) {
     <>
       <h3>Appointments</h3>
       {ownOnly && <p>Only your own appointments are shown.</p>}
-      <HistoryTable
+      <ListTable
         list={list}
         empty="No appointments yet."
         columns={[
@@ -199,7 +166,7 @@ function AdmissionHistory({ patientId }) {
   return (
     <>
       <h3>Admissions</h3>
-      <HistoryTable
+      <ListTable
         list={list}
         empty="No admissions yet."
         columns={[
@@ -215,7 +182,7 @@ function AdmissionHistory({ patientId }) {
   );
 }
 
-// View History. A later phase adds pharmacy here.
+// View History. Pharmacy progress is shown with each prescription.
 export default function PatientHistory({ patientId }) {
   const { permissions } = useAuth().user;
   const can = (permission) => permissions.includes(permission);

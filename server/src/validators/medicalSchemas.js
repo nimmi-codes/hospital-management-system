@@ -11,8 +11,16 @@ const medicineFields = {
   strength: text('Strength', 50),
   form: z.enum(MEDICINE_FORMS, { error: 'Choose a form' }),
   unitPrice: money('Unit price'),
+  lowStockLevel: z
+    .number({ error: 'Low-stock level is required' })
+    .int('Low-stock level must be a whole number')
+    .min(0, 'Low-stock level cannot be negative')
+    .max(1_000_000, 'Low-stock level is too large'),
 };
-export const createMedicineSchema = z.strictObject(medicineFields);
+export const createMedicineSchema = z.strictObject({
+  ...medicineFields,
+  lowStockLevel: medicineFields.lowStockLevel.default(0),
+});
 export const updateMedicineSchema = update({ ...medicineFields, active });
 export const medicineListSchema = z.object({
   ...listQuery,

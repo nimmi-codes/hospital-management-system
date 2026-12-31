@@ -9,6 +9,7 @@ import { authRoutes } from './authRoutes.js';
 import { labRoutes } from './labRoutes.js';
 import { medicalRoutes } from './medicalRoutes.js';
 import { patientRoutes } from './patientRoutes.js';
+import { pharmacyRoutes } from './pharmacyRoutes.js';
 import { staffRoutes } from './staffRoutes.js';
 
 export function apiRoutes(options) {
@@ -28,6 +29,7 @@ export function apiRoutes(options) {
   router.use(appointmentRoutes());
   router.use(medicalRoutes());
   router.use(labRoutes());
+  router.use(pharmacyRoutes());
 
   router.use(() => {
     throw new HttpError(404, 'Not found');

@@ -3,7 +3,7 @@ import { createMedicineSchema, idSchema, medicineListSchema, updateMedicineSchem
 import { validate } from '../validators/validate.js';
 
 export async function getMedicines(req, res) {
-  res.json(await listMedicines(validate(medicineListSchema, req.query)));
+  res.json(await listMedicines(req.user, validate(medicineListSchema, req.query)));
 }
 
 export async function postMedicine(req, res) {

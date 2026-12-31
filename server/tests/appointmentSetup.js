@@ -7,6 +7,8 @@ import { Leave } from '../src/models/Leave.js';
 import { MedicalRecord } from '../src/models/MedicalRecord.js';
 import { MedicalRecordVersion } from '../src/models/MedicalRecordVersion.js';
 import { Prescription } from '../src/models/Prescription.js';
+import { StockBatch } from '../src/models/StockBatch.js';
+import { StockMovement } from '../src/models/StockMovement.js';
 import { createDepartment } from '../src/services/departmentService.js';
 import { createDoctor, saveSchedule } from '../src/services/doctorService.js';
 import { createEmployee } from '../src/services/employeeService.js';
@@ -68,7 +70,18 @@ export function useAppointmentApp(name) {
   });
   beforeEach(async () => {
     vi.setSystemTime(NOW);
-    const models = [Admission, Appointment, AuditLog, LabRequest, Leave, MedicalRecord, MedicalRecordVersion, Prescription];
+    const models = [
+      Admission,
+      Appointment,
+      AuditLog,
+      LabRequest,
+      Leave,
+      MedicalRecord,
+      MedicalRecordVersion,
+      Prescription,
+      StockBatch,
+      StockMovement,
+    ];
     await Promise.all(models.map((model) => model.deleteMany({})));
   });
   afterEach(() => vi.setSystemTime(NOW));

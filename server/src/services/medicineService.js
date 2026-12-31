@@ -1,9 +1,11 @@
+import { PERMISSIONS } from '../config/roles.js';
 import { Medicine } from '../models/Medicine.js';
 import { rejectDuplicates } from '../utils/duplicate.js';
 import { HttpError } from '../utils/errors.js';
 import { paginate, searchFilter } from '../utils/pagination.js';
 import { withTransaction } from '../utils/transaction.js';
 import { recordAudit } from './auditService.js';
+import { usableStock } from './stockService.js';
 
 const DUPLICATES = { key: ['name', 'That medicine, strength and form already exists'] };
 
@@ -15,14 +17,20 @@ const toPublicMedicine = (m) => ({
   strength: m.strength,
   form: m.form,
   unitPriceCents: m.unitPriceCents,
+  lowStockLevel: m.lowStockLevel ?? 0,
   active: m.active,
 });
 
-export async function listMedicines({ q, page, limit, activeOnly }) {
+export async function listMedicines(user, { q, page, limit, activeOnly }) {
   const filter = searchFilter(q, ['name']);
   if (activeOnly === 'true') filter.active = true;
   const result = await paginate(Medicine, filter, { page, limit }, { sort: { key: 1 } });
-  return { ...result, items: result.items.map(toPublicMedicine) };
+  const items = result.items.map(toPublicMedicine);
+  if (user.role.permissions.includes(PERMISSIONS.MANAGE_STOCK)) {
+    const stock = await usableStock(result.items.map((m) => m._id));
+    for (const item of items) item.stock = stock.get(item.id) ?? 0;
+  }
+  return { ...result, items };
 }
 
 export function createMedicine(actor, { unitPrice, ...data }) {

@@ -15,6 +15,10 @@ import MedicalReport from './pages/MedicalReport.jsx';
 import Medicines from './pages/Medicines.jsx';
 import PatientProfile from './pages/PatientProfile.jsx';
 import Patients from './pages/Patients.jsx';
+import Prescriptions from './pages/Prescriptions.jsx';
+import Stock from './pages/Stock.jsx';
+import StockAlerts from './pages/StockAlerts.jsx';
+import StockHistory from './pages/StockHistory.jsx';
 import Users from './pages/Users.jsx';
 
 // The sidebar and the routes are both built from this list. A page needs at least
@@ -38,7 +42,11 @@ export const PAGES = [
   // Opened from the laboratory list or a patient's history.
   { path: '/lab-reports/:orderId', component: LabReport, permissions: ['lab:results'] },
   { path: '/lab-tests', label: 'Lab Tests', component: LabTests, permissions: ['lab-tests:manage'] },
+  { path: '/prescriptions', label: 'Prescriptions', component: Prescriptions, permissions: ['prescriptions:process'] },
   { path: '/medicines', label: 'Medicines', component: Medicines, permissions: ['medicines:view'] },
+  { path: '/stock', label: 'Stock', component: Stock, permissions: ['stock:manage'] },
+  { path: '/stock-alerts', label: 'Stock Alerts', component: StockAlerts, permissions: ['stock:manage'] },
+  { path: '/stock-history', label: 'Stock History', component: StockHistory, permissions: ['stock:manage'] },
   { path: '/departments', label: 'Departments', component: Departments, permissions: ['staff:manage'] },
   { path: '/employees', label: 'Employees', component: Employees, permissions: ['staff:manage'] },
   { path: '/doctors', label: 'Doctors', component: Doctors, permissions: ['staff:manage'] },

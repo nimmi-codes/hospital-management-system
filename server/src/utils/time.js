@@ -13,6 +13,9 @@ export const minuteNow = () =>
 // Days from one calendar date to another.
 export const daysBetween = (from, to) => (Date.parse(to) - Date.parse(from)) / 86_400_000;
 
+export const addDays = (date, days) =>
+  new Date(Date.parse(date) + days * 86_400_000).toISOString().slice(0, 10);
+
 export const toMinutes = (time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
 
 export const toTime = (minutes) =>
